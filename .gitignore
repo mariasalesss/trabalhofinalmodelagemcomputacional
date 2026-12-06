@@ -1,0 +1,4 @@
+data/raw/
+data/frames/
+*.mp4
+*.pth
