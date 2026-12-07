@@ -198,7 +198,7 @@ Valores de `results/sam_era5_cruzado.csv`:
 
 ## 13. Reprodutibilidade e registro de decisões
 
-- As decisões, versões de dados e experimentos estão em `docs/registro_experimentos.md`.
+- As decisões, versões de dados e experimentos estão em [docs/registro_experimentos.md](docs/registro_experimentos.md).
 - **Dados:** `frames_metadata.csv` (102 quadros), anotações em `annotationsev01/` e `annotationsev02/`, divisão descrita na seção 5.
 - **Modelos:** configuração do YOLO (seção 9.1) e do SAM (seção 9.2), semente fixa (`SEED = 42`).
 - **Resultados:** tabelas em `results/` e figuras em `results/results_sam/` e `results/results_sam_yolo/`.
