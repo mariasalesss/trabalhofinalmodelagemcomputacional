@@ -23,16 +23,16 @@ Escopo efetivamente atendido. As perguntas 1 e 2 são respondidas na seção 11.
 - **Pluma:** fumaça ou vapor emitido por uma fonte pontual (chaminé, tocha), contínuo e conectado à fonte (foco na emissão visível da pluma, evitando incluir apenas a chama isolada).
 - **Não é pluma (exemplos negativos):** nuvens, neblina, chaminés sem emissão, copas de árvores escuras, vapor de origem não industrial.
 
-Os exemplos negativos acima definem o critério de anotação, mas o conjunto de dados atual não contém quadros negativos: os 102 quadros (50 de treino, 16 de validação e 36 de teste) contêm pluma. Por isso, falsos positivos em cenas sem pluma não puderam ser avaliados (seção 12).
+Os exemplos negativos acima definem o critério de anotação. No conjunto principal de 102 quadros anotados (50 de treino, 16 de validação e 36 de teste), todos contêm pluma. De forma complementar, foi realizado um teste específico de falsos positivos em **10 quadros sem pluma** (`neg_final_00.jpg` a `neg_final_09.jpg`) extraídos do clipe `revap_final_sem_fumaca.mp4` (7,1 s, 30,0 fps), no qual o detector registrou **0/10 falsos positivos (0,0%)** tanto para `conf >= 0,25` quanto para `conf >= 0,50` (seções 11.1 e 12).
 
 ## 4. Dados
 
 | ID do clipe | Data | Horário (local / UTC) | Local (lat, lon) | Direção da câmera (°) | Câmera / Fonte | Resolução / fps | Fator de aceleração | Condição do céu | Pluma? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ev01` | 2021-07-19 | 15:08–15:45 BRT / 18:08–18:45 UTC | `-23.19, -45.82` | Não informada (`NaN`) | Vídeo editado (YouTube – Diego Rhamon) | 1322×734 / 30 fps | ≈ 16,7× | Nublado / céu cinza | sim |
-| `ev02` | 2021-07-19 | 16:31–16:40 BRT / 19:31–19:40 UTC | `-23.19, -45.82` | Não informada (`NaN`) | Vídeo editado (YouTube – Diego Rhamon) | 1322×734 / 30 fps | ≈ 7,5× | Nublado / céu cinza | sim |
+| `ev01` | 2021-07-19 | 15:08–15:45 BRT / 18:08–18:45 UTC | `-23.19, -45.82` | Não informada (`NaN`) | Panasonic HDC-SD5 + Nikon D800 / Vídeo editado (YouTube – Diego Rhamon) | 1322×734 / 30 fps | ≈ 16,7× | Nublado / céu cinza | sim |
+| `ev02` | 2021-07-19 | 16:31–16:40 BRT / 19:31–19:40 UTC | `-23.19, -45.82` | Não informada (`NaN`) | Panasonic HDC-SD5 + Nikon D800 / Vídeo editado (YouTube – Diego Rhamon) | 1322×734 / 30 fps | ≈ 7,5× | Nublado / céu cinza | sim |
 
-- **Origem do vídeo:** foi usado um vídeo público de terceiros, já editado (time-lapse com marca d'água): [https://www.youtube.com/watch?v=86pHcrmJo7w](https://www.youtube.com/watch?v=86pHcrmJo7w). A utilização de vídeo da internet foi autorizada pela professora.
+- **Origem do vídeo:** foi usado um vídeo público de terceiros, já editado (time-lapse com marca d'água): [https://www.youtube.com/watch?v=86pHcrmJo7w](https://www.youtube.com/watch?v=86pHcrmJo7w). A utilização de vídeo da internet foi autorizada pela professora. Conforme a descrição do vídeo, a filmagem foi feita com **Panasonic HDC-SD5 + Nikon D800**, mostrando dois eventos de emissão de fumaça preta por um *flare* da Refinaria Henrique Lage (Revap), em São José dos Campos (SP), ocorridos entre 15:08 e 15:45 e entre 16:31 e 16:40 de 19 de julho de 2021.
 - **Horários:** os horários (local) estão marcados no próprio vídeo. O horário de cada quadro em `frames_metadata.csv` foi calculado a partir dessas marcações e do fator de aceleração do clipe, que é a razão entre o intervalo de tempo real indicado no vídeo e o tempo de vídeo decorrido (≈ 16,7× em `ev01`: 2203 s reais em 132 s de vídeo; ≈ 7,5× em `ev02`: 525 s reais em 70 s de vídeo). O fator, portanto, é uma estimativa a partir das marcações do vídeo, e não um dado de metadados da câmera. Os horários dos quadros intermediários herdam a incerteza dessa estimativa.
 
 ### Registros e preservação dos dados
@@ -43,7 +43,7 @@ Os exemplos negativos acima definem o critério de anotação, mas o conjunto de
 
 ### Incerteza da localização
 
-- As coordenadas `(-23,19; -45,82)` correspondem à área observada (Revap, São José dos Campos), e não à posição da câmera, que é desconhecida por se tratar de vídeo de terceiros. A incerteza da localização não foi quantificada.
+- A descrição do vídeo informa apenas que a emissão ocorreu por um *flare* da Refinaria Henrique Lage (Revap), em São José dos Campos (SP), sem coordenadas geográficas exatas da câmera nem da posição exata do *flare* dentro da planta industrial. Assim, as coordenadas `(-23,19; -45,82)` correspondem à área observada (Revap), e não à posição da câmera, e a **incerteza da localização não foi quantificada**.
 - Separadamente, a resolução do ERA5 (grade de `0,25°`, ~25 km) limita a representatividade do vento em relação ao ponto observado (seção 10).
 - Não há calibração métrica da câmera.
 
@@ -131,7 +131,7 @@ Pesos e arquivos pesados ficam no Google Drive: pesos do YOLO em `modelagem_plum
 | **Controle de qualidade** | Máscara marcada como suspeita (`revisar = True`) se `score < 0,85`, ou caixa preenchida `> 0,80`, ou máscara tocando `>= 3` bordas da caixa, ou `> 15%` da máscara fora da caixa. Em casos suspeitos, o SAM gera 3 candidatas e fica a mais escura que o resto da caixa e que respeita a caixa (`multimask_contraste`) |
 | **Quadros com pluma mínima** | Máscara com área `< 3%` da imagem: centroide e orientação descartados (`pluma_pequena`); limiar escolhido pela autora |
 | **Resultado do controle (`ev01`)** | Dos 66 quadros de `ev01`, 49 foram marcados como suspeitos e 17 não; 44 usaram a máscara `multimask_contraste` e 22 a máscara direta da caixa |
-| **Revisão visual das máscaras** | Não registrada; apenas o controle automático foi aplicado |
+| **Revisão visual das máscaras** | Inspecionados visualmente todos os **66 quadros** de `ev01` (`results/results_sam/revisao_ev01_treino_todos.png` com 66 quadros e `results/results_sam/revisao_ev01_treino_marcados.png` com 49 marcados): **52 de 66 (~79%)** apresentaram problemas relevantes (preenchimento quase retangular da caixa incluindo céu cinzento e marca d'água nas sequências `ev01-b`, `ev01-c` e `ev01-d`, além de fragmentação em bordas difusas) e **14 de 66 (~21%)** delimitaram satisfatoriamente o corpo visível da pluma |
 
 A máscara automática é tratada como uma proposta, e não como referência perfeita. Não há máscaras de referência desenhadas à mão; por isso, as comparações da seção 11.2 medem a concordância entre dois prompts (caixa manual × caixa YOLO), e não a acurácia contra uma máscara validada.
 
@@ -163,7 +163,8 @@ Valores de `results/sam_era5_cruzado.csv`:
 
 - Na validação no mesmo evento (`ev01-c`, 16 quadros), o modelo atingiu precisão de 0,996, recall de 1,00, mAP50 de 1,00 e mAP50-95 de 0,64 (indicativo apenas, por compartilhar o mesmo evento e cena do treino).
 - No conjunto de teste (`ev02-a`, 36 quadros), com limiar padrão (`IoU >= 0,5`), obteve precisão de 0,59, recall de 0,61, mAP50 de 0,45 e mAP50-95 de 0,14.
-- Na análise de sensibilidade ao IoU (`IOU_ACERTO = 0.3`), o desempenho no teste subiu para 23/36 quadros detectados (63,9%, com IoU médio = 0,57 nos detectados), enquanto na validação ficou em 16/16 (IoU médio = 0,82). O limiar de 0,3 foi usado apenas como análise de sensibilidade da métrica de acerto; o resultado com 0,5 permanece como referência. Como o conjunto de teste não tem quadros sem pluma, não há como avaliar falsos positivos em cenas sem pluma.
+- Na análise de sensibilidade ao IoU (`IOU_ACERTO = 0.3`), o desempenho no teste subiu para 23/36 quadros detectados (63,9%, com IoU médio = 0,57 nos detectados), enquanto na validação ficou em 16/16 (IoU médio = 0,82). O limiar de 0,3 foi usado apenas como análise de sensibilidade da métrica de acerto; o resultado com 0,5 permanece como referência.
+- **Exemplos negativos (teste complementar):** em **10 quadros sem pluma** (`neg_final_00.jpg` a `neg_final_09.jpg`) extraídos de `revap_final_sem_fumaca.mp4` (7,1 s, 30,0 fps), avaliados com `best.pt` (`imgsz = 640`), o detector registrou **0/10 falsos positivos (0,0%)** tanto com limiar `conf >= 0,25` quanto com `conf >= 0,50`. Como se trata de uma amostra reduzida e de um cenário específico, o resultado é um indício pontual de baixa taxa de falso alarme nesse fundo, sem substituir testes em cenas variadas de nuvens, névoa ou outras fontes emissoras.
 - A conferência das caixas anotadas mostrou que as caixas manuais têm área média semelhante entre `ev02-a` (0,418) e `ev01-a` (0,423), cobrindo cerca de 42% da imagem ao incluir a névoa ao redor; já as caixas previstas pelo YOLO são mais justas sobre o corpo denso da fumaça, e os quadros finais (`f033`–`f035`) apresentam pluma muito difusa contra o céu cinza.
 
 ### 11.2 Segmentação com SAM: caixa manual × caixa YOLO (`05_sam_com_yolo.ipynb`)
@@ -186,13 +187,13 @@ Valores de `results/sam_era5_cruzado.csv`:
 - O deslocamento aparente (pixels/min) não é velocidade real nem vento; o vento do ERA5 não é uma trajetória prevista por modelo físico.
 - A grade do ERA5 (~25 km) representa condições de escala mais ampla e pode não capturar turbulência ou microambiente local da tocha. O vento horário é praticamente constante dentro de cada clipe.
 - O vento é o de 10 m acima da superfície, que pode diferir do vento na altura em que a pluma se desenvolve.
-- A direção da câmera (`direcao_camera_deg`) não está cadastrada (`NaN`), o vídeo é editado, acelerado e com marca d'água, e a perspectiva afeta o movimento aparente. Por isso, a compatibilidade direcional entre imagem e vento não foi testada.
-- A localização informada é a da área observada (Revap), e não a da câmera, e sua incerteza não foi quantificada.
+- A direção da câmera (`direcao_camera_deg`) não está cadastrada (`NaN`), o vídeo (captado com Panasonic HDC-SD5 + Nikon D800) é editado, acelerado e com marca d'água, e a perspectiva afeta o movimento aparente. Por isso, a compatibilidade direcional entre imagem e vento não foi testada.
+- A localização informada é a da área observada (Revap), e não a da câmera (não especificada na descrição do vídeo), e sua incerteza não foi quantificada.
 - Os horários vêm das marcações do vídeo e do fator de aceleração estimado (≈ 16,7× e ≈ 7,5×); erros nessa estimativa se propagam para os horários dos quadros e para o cálculo de px/min.
 - Compatibilidade temporal ou direcional indica associação possível, não causalidade.
-- A máscara automática do SAM é uma proposta sujeita a erros em bordas difusas, baixo contraste ou marca d'água; não há máscaras de referência desenhadas manualmente para medir sua acurácia, e 49 dos 66 quadros de `ev01` foram sinalizados pelo controle automático como suspeitos.
+- A máscara automática do SAM é uma proposta sujeita a erros em bordas difusas, baixo contraste ou marca d'água; não há máscaras de referência desenhadas manualmente para medir sua acurácia. Dos 66 quadros de `ev01`, 49 foram sinalizados pelo controle automático como suspeitos e, na revisão visual manual, 52 de 66 (~79%) apresentaram falhas relevantes (preenchimento retangular da caixa incluindo céu e marca d'água ou fragmentação nas bordas difusas).
 - Quadros sem detecção do YOLO permanecem como lacunas, sem interpolação forçada de trajetória.
-- Não há quadros sem pluma nos dados, então falsos positivos (nuvens, névoa, outras fontes) não foram avaliados.
+- Os 102 quadros do conjunto principal contêm pluma; o teste complementar com 10 quadros sem pluma (`revap_final_sem_fumaca.mp4`) resultou em 0/10 falsos positivos (`conf >= 0,25` e `conf >= 0,50`), mas trata-se de amostra pequena e de um cenário específico, sem avaliação ampla em nuvens, névoa ou outras fontes.
 - Conjunto restrito a um único dia (2021-07-19), um local (Revap), um único autor de vídeo e condição de céu nublado, com dois eventos (`ev01` e `ev02`). Treino, validação e teste compartilham dia e local.
 - A super-resolução não foi avaliada.
 
