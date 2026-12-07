@@ -3,6 +3,7 @@
 **Disciplina:** Modelagem Computacional – Profa. Raquel Lobosco – UNIFESP  
 **Autora:** Maria Fernanda de Sales Reis  
 **Caso de estudo:** pluma/tocha da Refinaria Henrique Lage (Revap), São José dos Campos – SP  
+**Vídeo de apresentação:** [assistir no YouTube](https://youtu.be/3cHc2y4vUM4)  
 
 ## 1. Objetivo
 
