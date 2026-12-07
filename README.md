@@ -16,7 +16,7 @@ Construir um fluxo computacional reprodutível que detecta, segmenta e acompanha
 4. *[opcional]* O detector identifica a pluma em diferentes condições de iluminação, distância, contraste e fundo?
 5. *[opcional]* A super-resolução melhora a detecção ou a segmentação sem introduzir erros relevantes?
 
-Escopo efetivamente atendido. As perguntas 1 e 2 são respondidas na seção 11. A pergunta 3 é respondida apenas no nível de contexto de intensidade e direção do vento ERA5 por janela de tempo, pois a direção da câmera não está cadastrada e a direção de $\Delta c$ na imagem não pôde ser convertida para graus geográficos (seções 11.3 e 12). A pergunta 4 é respondida de forma limitada, pois os dados cobrem um único dia e uma única condição de céu (nublado). A pergunta 5 não foi realizada (seção 6.1).
+Escopo efetivamente atendido. As perguntas 1 e 2 são respondidas na seção 11. A pergunta 3 é respondida apenas no nível de contexto de intensidade e direção do vento ERA5 por janela de tempo, pois a direção da câmera não está cadastrada e a direção de Δc na imagem não pôde ser convertida para graus geográficos (seções 11.3 e 12). A pergunta 4 é respondida de forma limitada, pois os dados cobrem um único dia e uma única condição de céu (nublado). A pergunta 5 não foi realizada (seção 6.1).
 
 ## 3. O que consideramos "pluma"
 
@@ -29,11 +29,11 @@ Os exemplos negativos acima definem o critério de anotação, mas o conjunto de
 
 | ID do clipe | Data | Horário (local / UTC) | Local (lat, lon) | Direção da câmera (°) | Câmera / Fonte | Resolução / fps | Fator de aceleração | Condição do céu | Pluma? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ev01` | 2021-07-19 | 15:08–15:45 BRT / 18:08–18:45 UTC | `-23.19, -45.82` | Não informada (`NaN`) | Vídeo editado (YouTube – Diego Rhamon) | 1322×734 / 30 fps | $\approx 16{,}7\times$ | Nublado / céu cinza | sim |
-| `ev02` | 2021-07-19 | 16:31–16:40 BRT / 19:31–19:40 UTC | `-23.19, -45.82` | Não informada (`NaN`) | Vídeo editado (YouTube – Diego Rhamon) | 1322×734 / 30 fps | $\approx 7{,}5\times$ | Nublado / céu cinza | sim |
+| `ev01` | 2021-07-19 | 15:08–15:45 BRT / 18:08–18:45 UTC | `-23.19, -45.82` | Não informada (`NaN`) | Vídeo editado (YouTube – Diego Rhamon) | 1322×734 / 30 fps | ≈ 16,7× | Nublado / céu cinza | sim |
+| `ev02` | 2021-07-19 | 16:31–16:40 BRT / 19:31–19:40 UTC | `-23.19, -45.82` | Não informada (`NaN`) | Vídeo editado (YouTube – Diego Rhamon) | 1322×734 / 30 fps | ≈ 7,5× | Nublado / céu cinza | sim |
 
 - **Origem do vídeo:** foi usado um vídeo público de terceiros, já editado (time-lapse com marca d'água): [https://www.youtube.com/watch?v=86pHcrmJo7w](https://www.youtube.com/watch?v=86pHcrmJo7w). A utilização de vídeo da internet foi autorizada pela professora.
-- **Horários:** os horários (local) estão marcados no próprio vídeo. O horário de cada quadro em `frames_metadata.csv` foi calculado a partir dessas marcações e do fator de aceleração do clipe, que é a razão entre o intervalo de tempo real indicado no vídeo e o tempo de vídeo decorrido ($\approx 16{,}7\times$ em `ev01`: 2203 s reais em 132 s de vídeo; $\approx 7{,}5\times$ em `ev02`: 525 s reais em 70 s de vídeo). O fator, portanto, é uma estimativa a partir das marcações do vídeo, e não um dado de metadados da câmera. Os horários dos quadros intermediários herdam a incerteza dessa estimativa.
+- **Horários:** os horários (local) estão marcados no próprio vídeo. O horário de cada quadro em `frames_metadata.csv` foi calculado a partir dessas marcações e do fator de aceleração do clipe, que é a razão entre o intervalo de tempo real indicado no vídeo e o tempo de vídeo decorrido (≈ 16,7× em `ev01`: 2203 s reais em 132 s de vídeo; ≈ 7,5× em `ev02`: 525 s reais em 70 s de vídeo). O fator, portanto, é uma estimativa a partir das marcações do vídeo, e não um dado de metadados da câmera. Os horários dos quadros intermediários herdam a incerteza dessa estimativa.
 
 ### Registros e preservação dos dados
 
@@ -176,9 +176,9 @@ Valores de `results/sam_era5_cruzado.csv`:
 ### 11.3 Dinâmica aparente e cruzamento com o ERA5 (`04_sam_*` e `06_ventoERA5.ipynb`)
 
 - A pluma cresce em pulsos: a área varia de cerca de 9% a 50% da imagem, com trechos em que a fumaça se rarefaz fortemente e sobra apenas a emissão junto à tocha.
-- O deslocamento do centroide ($\Delta c$) é uma medida aparente no plano da imagem, misturando translação e expansão/retração da máscara. A taxa `deslocamento_aparente_px_por_min` é calculada em pixels por minuto de tempo real, usando os horários dos quadros (que já incorporam o fator de aceleração, seção 4); não há calibração métrica.
+- O deslocamento do centroide (Δc) é uma medida aparente no plano da imagem, misturando translação e expansão/retração da máscara. A taxa `deslocamento_aparente_px_por_min` é calculada em pixels por minuto de tempo real, usando os horários dos quadros (que já incorporam o fator de aceleração, seção 4); não há calibração métrica.
 - No cruzamento temporal com o ERA5 (`results/sam_era5_cruzado.csv` e a figura `cruzamento_sam_era5.png` em `results/results_sam/`), observa-se redução da intensidade do vento entre a janela do `ev01` (3,9–4,4 m/s) e a do `ev02` (2,2 m/s), com direção de origem estável (240°–252°), servindo como contexto meteorológico de escala regional para interpretar os dois blocos de observação.
-- **Direção × vento (pergunta 3):** a comparação em graus entre a direção de $\Delta c$ na imagem e a direção do vento não foi realizada: ela exige a direção (azimute) da câmera, que é desconhecida (`NaN`), por se tratar de vídeo de terceiros. O cruzamento atual compara apenas a evolução temporal de intensidade e a direção do vento por janela.
+- **Direção × vento (pergunta 3):** a comparação em graus entre a direção de Δc na imagem e a direção do vento não foi realizada: ela exige a direção (azimute) da câmera, que é desconhecida (`NaN`), por se tratar de vídeo de terceiros. O cruzamento atual compara apenas a evolução temporal de intensidade e a direção do vento por janela.
 
 ## 12. Limitações e incertezas
 
@@ -188,7 +188,7 @@ Valores de `results/sam_era5_cruzado.csv`:
 - O vento é o de 10 m acima da superfície, que pode diferir do vento na altura em que a pluma se desenvolve.
 - A direção da câmera (`direcao_camera_deg`) não está cadastrada (`NaN`), o vídeo é editado, acelerado e com marca d'água, e a perspectiva afeta o movimento aparente. Por isso, a compatibilidade direcional entre imagem e vento não foi testada.
 - A localização informada é a da área observada (Revap), e não a da câmera, e sua incerteza não foi quantificada.
-- Os horários vêm das marcações do vídeo e do fator de aceleração estimado ($\approx 16{,}7\times$ e $\approx 7{,}5\times$); erros nessa estimativa se propagam para os horários dos quadros e para o cálculo de px/min.
+- Os horários vêm das marcações do vídeo e do fator de aceleração estimado (≈ 16,7× e ≈ 7,5×); erros nessa estimativa se propagam para os horários dos quadros e para o cálculo de px/min.
 - Compatibilidade temporal ou direcional indica associação possível, não causalidade.
 - A máscara automática do SAM é uma proposta sujeita a erros em bordas difusas, baixo contraste ou marca d'água; não há máscaras de referência desenhadas manualmente para medir sua acurácia, e 49 dos 66 quadros de `ev01` foram sinalizados pelo controle automático como suspeitos.
 - Quadros sem detecção do YOLO permanecem como lacunas, sem interpolação forçada de trajetória.
