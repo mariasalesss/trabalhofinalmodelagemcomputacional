@@ -26,7 +26,15 @@
 
 - **Análise de sensibilidade (`IOU_ACERTO = 0,3`):** teste 23/36 quadros detectados (IoU médio `0,57`); validação 16/16 (IoU médio `0,82`).
 - **Pesos:** `modelagem_pluma/runs/pluma_ev01_v1/weights/best.pt` (Google Drive)
-- **Limitações:** poucas imagens; validação e treino do mesmo evento; teste do mesmo dia e local; um único autor de vídeo; sem quadros sem pluma.
+- **Limitações:** poucas imagens; validação e treino do mesmo evento; teste do mesmo dia e local; um único autor de vídeo; teste de falsos positivos limitado a uma só cena (ver abaixo).
+
+## Teste de falsos positivos (negativoYOLO.ipynb)
+
+- **Dados:** 10 quadros sem pluma (`neg_final_00.jpg` a `neg_final_09.jpg`), extraídos com espaçamento uniforme de `revap_final_sem_fumaca.mp4` (7,1 s, 30 fps), trecho final do vídeo original (03:31 a 03:40), cortado do clipe principal
+- **Modelo:** `best.pt` da rodada `pluma_ev01_v1`, `imgsz=640`
+- **Resultado:** 0/10 falsos positivos com `conf >= 0,25` e com `conf >= 0,50`
+- **Arquivos:** `results/negativos_yolo.csv` e `results/negativos_yolo.png`
+- **Limitação:** quadros de uma única cena de ~7 s, quase idênticos entre si; o resultado indica baixo falso alarme nesse fundo, sem representar nuvens, névoa ou outras fontes emissoras
 
 ## SAM
 
