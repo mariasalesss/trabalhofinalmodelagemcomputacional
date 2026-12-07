@@ -85,13 +85,16 @@ Não realizada neste trabalho (item opcional do guia, seção 5). A pergunta de 
 │   ├── 04_sam_atributos.ipynb
 │   ├── 04_sam_atributosev01.ipynb
 │   ├── 05_sam_com_yolo.ipynb
-│   └── 06_ventoERA5.ipynb
+│   ├── 06_ventoERA5.ipynb
+│   └── negativoYOLO.ipynb           # teste de falsos positivos em quadros sem pluma
 └── results/
     ├── atributos_sam_ev01_treino.csv
     ├── atributos_sam_ev02_teste.csv
     ├── atributos_sam_yolo_ev02-a.csv
     ├── comparacao_sam_yolo_ev02-a.csv
     ├── sam_era5_cruzado.csv
+    ├── negativos_yolo.csv           # resultado do teste de falsos positivos (10 quadros sem pluma)
+    ├── negativos_yolo.png           # figura com as previsões nos quadros sem pluma
     ├── results_sam/                 # figuras das séries, exemplos de máscaras e cruzamento ERA5
     └── results_sam_yolo/            # figuras de contornos e séries comparando caixa manual × YOLO
 ```
@@ -100,7 +103,7 @@ Não realizada neste trabalho (item opcional do guia, seção 5). A pergunta de 
 
 1. Abrir os notebooks no Google Colab com GPU (Tesla T4) e montar o Google Drive (`/content/drive/MyDrive/modelagem_pluma`).
 2. Instalar as dependências (`ultralytics`, `segment-anything`, `opencv-python`, `xarray`, `netCDF4`, `pandas`, `numpy`, `matplotlib`, `requests`). Ambiente do treino do YOLO: Python `3.13.16`, `ultralytics` `8.4.228`, `torch` `2.14.1+cu130`.
-3. Rodar os notebooks na sequência: `02_preparo_dados.ipynb` → `03_treino_yolo.ipynb` → `04_sam_atributosev01.ipynb` / `04_sam_atributos.ipynb` → `05_sam_com_yolo.ipynb` → `06_ventoERA5.ipynb`.
+3. Rodar os notebooks na sequência: `02_preparo_dados.ipynb` → `03_treino_yolo.ipynb` → `04_sam_atributosev01.ipynb` / `04_sam_atributos.ipynb` → `05_sam_com_yolo.ipynb` → `06_ventoERA5.ipynb` → `negativoYOLO.ipynb` (teste de falsos positivos).
 4. A semente é fixa em `SEED = 42` nos notebooks de treino e segmentação (YOLO, NumPy e PyTorch).
 
 Pesos e arquivos pesados ficam no Google Drive: pesos do YOLO em `modelagem_pluma/runs/pluma_ev01_v1/weights/best.pt`; checkpoint do SAM baixado de [https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth).
